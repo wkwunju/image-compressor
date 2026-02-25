@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+from typing import Dict, List, Optional, Tuple
 
 # Format to extensions mapping
 FORMAT_EXTENSIONS = {
@@ -47,12 +48,12 @@ QUALITY_MAP = {
 }
 
 
-def find_tool(name: str) -> str | None:
+def find_tool(name: str) -> Optional[str]:
     """Check if a CLI tool is available."""
     return shutil.which(name)
 
 
-def detect_tools() -> dict[str, str | None]:
+def detect_tools() -> Dict[str, Optional[str]]:
     """Detect which compression tools are installed."""
     all_tools = set()
     for tools in FORMAT_TOOLS.values():
@@ -60,7 +61,7 @@ def detect_tools() -> dict[str, str | None]:
     return {tool: find_tool(tool) for tool in sorted(all_tools)}
 
 
-def install_tools(tools: list[str], auto: bool = False) -> bool:
+def install_tools(tools: List[str], auto: bool = False) -> bool:
     """Offer to install missing tools via brew."""
     if not tools:
         return True
@@ -83,7 +84,7 @@ def install_tools(tools: list[str], auto: bool = False) -> bool:
     return result.returncode == 0
 
 
-def get_best_tool(fmt: str, available: dict[str, str | None]) -> str | None:
+def get_best_tool(fmt: str, available: Dict[str, Optional[str]]) -> Optional[str]:
     """Get the best available tool for a format."""
     for tool in FORMAT_TOOLS.get(fmt, []):
         if available.get(tool):
@@ -187,7 +188,7 @@ def format_size(size_bytes: int) -> str:
     return f"{size_bytes:.1f} TB"
 
 
-def collect_images(input_path: Path) -> list[Path]:
+def collect_images(input_path: Path) -> List[Path]:
     """Collect all supported image files from a path."""
     if input_path.is_file():
         if input_path.suffix.lower() in EXT_TO_FORMAT:
