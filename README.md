@@ -27,7 +27,7 @@ A Claude skill that compresses and optimizes images to reduce file size while pr
 1. Clone this repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/image-compressor.git ~/ai-project/image-compressor
+git clone https://github.com/wkwunju/image-compressor.git ~/ai-project/image-compressor
 ```
 
 2. Symlink into Claude's skills directory:
